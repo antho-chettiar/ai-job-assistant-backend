@@ -21,11 +21,10 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll() // allow ALL auth APIs
-                        .anyRequest().permitAll() // temporarily allow everything
+                        .anyRequest().authenticated() // temporarily allow everything
                 )
                 .httpBasic(httpBasic -> httpBasic.disable())
                 .formLogin(form -> form.disable());
-
         return http.build();
     }
 }
